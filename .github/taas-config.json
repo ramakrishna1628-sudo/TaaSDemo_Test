@@ -1,8 +1,14 @@
 [
 	{
-		"board": "",
+		"board": "QCS8275",
 		"testPlan": {
-			"contentFile": ""
+			"contentFile": ".github/job_60736.yml"
+		}
+	},
+	{
+		"board": "CQ2390M",
+		"testPlan": {
+			"contentFile": ".github/job_shikra-TDC0000359L8.yaml"
 		}
 	}
 ]
