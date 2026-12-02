@@ -1,8 +1,8 @@
 [
 	{
-		"board": "QCS8275",
+		"board": "",
 		"testPlan": {
-			"contentFile": ".github/job_60736.yml"
+			"contentFile": ""
 		}
 	}
 ]
