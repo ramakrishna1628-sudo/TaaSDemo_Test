@@ -286,7 +286,7 @@ jobs:
               )"
               echo "  Job ${JOB_ID}: ${STATE}"
               # Completed, Canceled, and Failed are all terminal states.
-              if [[ "${STATE}" != "Completed" && "${STATE}" != "Canceled" && "${STATE}" != "Failed" ]]; then
+              if [[ "${STATE}" != "Completed" && "${STATE}" != "Canceled" && "${STATE}" != "Aborted" && "${STATE}" != "BuildCopyFailed"  ]]; then
                 ALL_DONE=false
               fi
             done < <(jq -r '.[].jobId' "${MANIFEST}")
