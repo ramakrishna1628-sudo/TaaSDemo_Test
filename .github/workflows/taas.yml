@@ -16,7 +16,7 @@ env:
   TAAS_CONFIG_PATH: .github/taas-config.json
 concurrency:
   group: 'taas-${{ github.event.pull_request.number || github.ref }}'
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   taas:
     name: >-
