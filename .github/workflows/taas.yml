@@ -446,7 +446,7 @@ jobs:
           # Collect every job that is not already in a terminal state.
 
           mapfile -t JOB_IDS < <(
-            jq -r '[.data[]? | select(.state != "Completed" and .state != "Canceled" and .state != "Failed")] | .[].id' \
+            jq -r '[.data[]? | select(.state != "Completed" and .state != "Canceled" and .state != "Aborted" and .state != "BuildCopyFailed")] | .[].id' \
               <<<"${JOBS_RESPONSE}"
           )
 
