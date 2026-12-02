@@ -207,6 +207,11 @@ jobs:
             ) &
             PIDS+=($!)
             INDEX=$(( INDEX + 1 ))
+            # Stagger submissions to avoid race conditions in Axiom
+            # when multiple jobs share the same build URL.
+            if [ "${INDEX}" -lt "${COUNT}" ]; then
+              sleep 3
+            fi
           done < <(jq -c '.[]' "${TAAS_CONFIG_PATH}")
 
 
