@@ -1,0 +1,186 @@
+timeouts:
+  job:
+    minutes: 85
+  connection:
+    minutes: 2
+  actions:
+    finalize:
+      seconds: 60
+  queue:
+    minutes: 90
+context:
+  test_character_delay: 10
+device_type: lemans-evk
+job_name: meta-qcom-qcom-distro-49757886882-1-pre-merge-audio
+priority: 50
+visibility: public
+metadata:
+  path: projects/meta-qcom/
+  build-url: https://qli-prod-artifacts.qualcomm.com/qcom-prd-gh-artifacts/qualcomm-linux/meta-qcom/49738587651-1/
+  pr-url: https://github.com/qualcomm-linux/meta-qcom/pull/3964
+  pr-number: '3964'
+  gh-workflow-url: https://github.com/qualcomm-linux/meta-qcom/actions/runs/49757886882
+  gh-workflow-run-id: '49757886882'
+  gh-workflow-run-attempt: '1'
+actions:
+- deploy:
+    rootfs_image: qcom-multimedia-image-iq-9075-evk/rootfs.img
+    qcomflash:
+      headers:
+        QLIAuthorization: Q_QLI_S3_TOKEN
+      url: https://qli-prod-artifacts.qualcomm.com/qcom-prd-gh-artifacts/qualcomm-linux/meta-qcom/49738587651-1//qcom-distro_linux-qcom-6.18/iq-9075-evk/qcom-multimedia-image-iq-9075-evk.rootfs.qcomflash.tar.gz
+      apply-overlay: true
+    timeout:
+      minutes: 40
+    to: qdl
+- boot:
+    firehose_program: prog_firehose_ddr.elf
+    rawprogram: rawprogram0.xml
+    patch: patch0.xml
+    path: qcom-multimedia-image-iq-9075-evk/sail_nor
+    storage: spinor
+    debug: true
+    ramdump: true
+    ramdump_timeout: 1800
+    timeout:
+      minutes: 15
+    method: qdl
+- boot:
+    firehose_program: prog_firehose_ddr.elf
+    rawprogram: rawprogram0.xml rawprogram1.xml rawprogram2.xml rawprogram3.xml rawprogram4.xml
+      rawprogram5.xml
+    patch: patch0.xml patch1.xml patch2.xml patch3.xml patch4.xml patch5.xml
+    path: qcom-multimedia-image-iq-9075-evk
+    storage: ufs
+    debug: true
+    ramdump: true
+    ramdump_timeout: 1800
+    timeout:
+      minutes: 15
+    method: qdl
+- boot:
+    auto_login:
+      login_prompt: 'login:'
+      username: root
+      password_prompt: Password
+      password: oelinux123
+    prompts:
+    - root@lemans-evk
+    - root@(.*):[/~]#
+    timeout:
+      minutes: 30
+    method: minimal
+- test:
+    timeout:
+      minutes: 15
+    definitions:
+    - from: url
+      name: AudioRecord_Config01
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config1
+        RES_SUFFIX: Config01
+        LAVA_TESTCASE_ID: AudioRecord_Config01
+      expected:
+      - AudioRecord_Config01
+    - from: url
+      name: AudioRecord_Config02
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config2
+        RES_SUFFIX: Config02
+        LAVA_TESTCASE_ID: AudioRecord_Config02
+      expected:
+      - AudioRecord_Config02
+    - from: url
+      name: AudioRecord_Config03
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config3
+        RES_SUFFIX: Config03
+        LAVA_TESTCASE_ID: AudioRecord_Config03
+      expected:
+      - AudioRecord_Config03
+    - from: url
+      name: AudioRecord_Config04
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config4
+        RES_SUFFIX: Config04
+        LAVA_TESTCASE_ID: AudioRecord_Config04
+      expected:
+      - AudioRecord_Config04
+    - from: url
+      name: AudioRecord_Config05
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config5
+        RES_SUFFIX: Config05
+        LAVA_TESTCASE_ID: AudioRecord_Config05
+      expected:
+      - AudioRecord_Config05
+    - from: url
+      name: AudioRecord_Config06
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config6
+        RES_SUFFIX: Config06
+        LAVA_TESTCASE_ID: AudioRecord_Config06
+      expected:
+      - AudioRecord_Config06
+    - from: url
+      name: AudioRecord_Config07
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config7
+        RES_SUFFIX: Config07
+        LAVA_TESTCASE_ID: AudioRecord_Config07
+      expected:
+      - AudioRecord_Config07
+    - from: url
+      name: AudioRecord_Config08
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config8
+        RES_SUFFIX: Config08
+        LAVA_TESTCASE_ID: AudioRecord_Config08
+      expected:
+      - AudioRecord_Config08
+    - from: url
+      name: AudioRecord_Config09
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config9
+        RES_SUFFIX: Config09
+        LAVA_TESTCASE_ID: AudioRecord_Config09
+      expected:
+      - AudioRecord_Config09
+    - from: url
+      name: AudioRecord_Config10
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config10
+        RES_SUFFIX: Config10
+        LAVA_TESTCASE_ID: AudioRecord_Config10
+      expected:
+      - AudioRecord_Config10

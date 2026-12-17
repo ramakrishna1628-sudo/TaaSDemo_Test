@@ -1,0 +1,59 @@
+timeouts:
+  job:
+    minutes: 55
+  connection:
+    minutes: 2
+  actions:
+    finalize:
+      seconds: 60
+  queue:
+    minutes: 90
+context:
+  test_character_delay: 10
+device_type: shikra-iqs-evk
+job_name: meta-qcom-qcom-distro-49757886882-1-boot test
+priority: 50
+visibility: public
+metadata:
+  path: projects/meta-qcom/
+  build-url: https://qli-prod-artifacts.qualcomm.com/qcom-prd-gh-artifacts/qualcomm-linux/meta-qcom/49738587651-1/
+  pr-url: https://github.com/qualcomm-linux/meta-qcom/pull/3964
+  pr-number: '3964'
+  gh-workflow-url: https://github.com/qualcomm-linux/meta-qcom/actions/runs/49757886882
+  gh-workflow-run-id: '49757886882'
+  gh-workflow-run-attempt: '1'
+actions:
+- deploy:
+    rootfs_image: qcom-multimedia-image-shikra-evk-open-fw/rootfs.img
+    qcomflash:
+      headers:
+        QLIAuthorization: Q_QLI_S3_TOKEN
+      url: https://qli-prod-artifacts.qualcomm.com/qcom-prd-gh-artifacts/qualcomm-linux/meta-qcom/49738587651-1//qcom-distro_linux-qcom-6.18/shikra-evk-open-fw/qcom-multimedia-image-shikra-evk-open-fw.rootfs.qcomflash.tar.gz
+      apply-overlay: true
+    timeout:
+      minutes: 40
+    to: qdl
+- boot:
+    firehose_program: prog_firehose_ddr.elf
+    rawprogram: rawprogram0.xml
+    patch: patch0.xml
+    path: qcom-multimedia-image-shikra-evk-open-fw
+    storage: emmc
+    debug: true
+    ramdump: true
+    ramdump_timeout: 1800
+    timeout:
+      minutes: 15
+    method: qdl
+- boot:
+    auto_login:
+      login_prompt: 'login:'
+      username: root
+      password_prompt: Password
+      password: oelinux123
+    prompts:
+    - root@shikra-evk
+    - root@(.*):[/~]#
+    timeout:
+      minutes: 15
+    method: minimal

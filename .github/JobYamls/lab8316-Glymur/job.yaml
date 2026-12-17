@@ -1,0 +1,333 @@
+timeouts:
+  job:
+    minutes: 105
+  connection:
+    minutes: 2
+  actions:
+    finalize:
+      seconds: 60
+context:
+  test_character_delay: 10
+device_type: glymur-crd
+job_name: meta-qcom-qcom-distro-49762383973-1-pre-merge-audio
+priority: 50
+visibility: public
+metadata:
+  path: projects/meta-qcom/
+  build-url: ''
+  pr-url: ''
+  pr-number: ''
+  gh-workflow-url: ''
+  gh-workflow-run-id: ''
+  gh-workflow-run-attempt: ''
+actions:
+- deploy:
+    timeout:
+      minutes: 20
+    to: downloads
+    uniquify: true
+    images:
+      qcomflash:
+        url: https://qli-prd-audior-gh-artifacts.s3.us-west-2.amazonaws.com/AudioReach/audioreach-graphservices/49756953988-1/glymur-crd/qcom-multimedia-proprietary-image-glymur-crd.rootfs.qcomflash.tar.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAWCZC6CHOPEHOB6ZX%2F20261216%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261216T091538Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENH%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIQCrHppalUCDa2LjjQcidMtN%2BIc%2B3kWq6BpbYqjWJl7mbAIgSS5%2FpU7kC01TWVkJbiUBbofHQ%2Fz3qr631EFFEBo7X24qxgUImf%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw0MTgyOTU3MTQyNjgiDC5SWXnny9PTUMvs7iqaBXBfWpRmRMqL6q%2BwBswXn%2BqFdcAn9YDSGzIF3%2B7iRSZLQVvS%2Bj1i8x9xmtMj8UiGV9t7%2FIFR9oPBt4H1LLvX3A8tXJq44NWXBInq22zWeLyI%2FZxh5DOO8NqZS54rpuBOEeenkBg5LnTrqBKpegSWsVOFbfsZIAgqkz85ViHEN2QZP%2BU4x6NWkIuJ5bM2xrMovS3IjzXbPzgqwVIR4kIfgFdfW7lfemnbiQwrElNNTCuvCWPNwnJuKNUk55ytggHOyDOzPYbndDlFjlIrBj1MtYD3MyHlQIM7Zw%2BK3CoMW9NkyfNEa0%2FFqIOcbG4yIDGYnajyRJwU%2BGQs5jGoJAbTEHMKAhmfkNFXZUHbMzUosjlIfNmL6QIUsqv1FhnS9WT81f5p%2FPKMyCQuVTbr3h9g5Jcqbmin3larnLyzC10fUzAoIN7TLx32BSKROksp5kBhkATqRpEKNFNlIXOZfCI2gcnM60pjlXCtlI0YZum0fekvJApXdfcfgzet1ux9KRcjCdbPzl3MmuEi4Xdn9Xskk%2FTRt0%2B8F%2BkOL2t9dHqIaKsy0Cs6Z2%2FrhXtjM2nlbIS21M6CmrcjeXZjOvfYC6EyxvRB5Z4tnO3qg%2FvT%2Bswhs6DBNB%2FyQuCvsbfygQgP2%2BLGCTrCzFpfn1uGi%2FPKPTo%2Fh5tEtAvuj3Alaxb3s2wCY1zkfxHGW7XDtdM2L3mi9CVaebaCucsd%2Bnloo6LV1z0Wr8%2BfHnTFekgHMSQNgLRUO29mb%2BASawq3Sn9d0oK2Kygne9u6GC7TdnI6q8Qc2LBKVsrdFc75luuTgvXAFz7Lj4%2FXrYuof9DsfyUNePQS7P7l6sdPv3brk5isZHHAl4YStrIJgtZ8Oaj90%2Fo2uBMfh5jOF3roBMXdTa7YUzDup4nZBjqxAQFNLNr8wD4Lpijr9uinfacTD3DLlFq7yUeuVhHiWcCO3dY%2BW7fpSkYEMPjwfhi0TUATMp2B13qw2YxI2wrZ9oQPe9amVjpCDDd469sdYaxKUhsRaah08dtTNeX2f1yklLVSenkXtkXU2Zevc9b5QBTT4IWYmPD2SWxCrdfRISegyUxBOG%2F%2FVRdM7fCg4eCRrfEGSzoyaDc2XVaKaACZjrzJep0Ht2u3ZASW0JrVbSrqcw%3D%3D&X-Amz-Signature=adad34cb5381fd9ac49250202090af77368fa5c7990b1351c15b6a19d0b842ec
+        headers:
+          Authentication: Q_GITHUB_TOKEN
+      audioclips:
+        url: https://qli-prd-audior-gh-artifacts.s3.us-west-2.amazonaws.com/AudioReach/AudioClips/AudioClips.tar.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAWCZC6CHOGYYHDP7F%2F20261216%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261216T092328Z&X-Amz-Expires=196000&X-Amz-SignedHeaders=host&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIAoW5n%2Bk1vFIkDvvLn42AJAHULbQZbgJodl5c64kFgNxAiEAk%2FFE144WtQq7Voie8OJKIJjjA%2FsvkMSEPdjz54xQ2%2F8qxQUImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw0MTgyOTU3MTQyNjgiDN6U6T34C2Kavz5DfSqZBc6KeaIHUFs6cPEvZ7Qay81v3S1Jh12qCBCSLd8dboqDEe4E4xIRbgp%2FPgfgBktxuzNFCo4efidzRRGO05ucWD2PC0qc7J%2BNWEAYBCE1lOlgmUUtD6o4QsNZaWhz4Zn%2BY%2FJ7A8UxbreD0uAdGp9ztcCPOlaBpfvJTXcJQSx%2B%2F%2B0DUdgaMhrnHCA1nMgTPkgXGAZ6qYPK6L%2FUzDQvgQQSYCSGfQ1bM7YdSnwIXb%2BPIbdMrU1XERVEhRA6Th%2B1MbADbBAeneQ0R2cpCZx523dgmjuyarlqZMO%2BO%2FGh9qK6h4ON%2FpISjbn5uFoyfxsxm4%2BzVmeDICujINl2eBUTVizVjZFKIS36bxCt5w4HlsPBxFJm0gri%2B%2F8ludOcPtok%2FiOt31m0rdXiv9LLmXFvbC%2FKJs6j%2FabAEnnvvEfWWtM9qOAOLBljMkLuZWm1XjX4o0AeXWyzbfhHfuXNF5qUdbZBjchHgarVdjv43OwbjqDmBd0%2BFq2APkAPFKDH2G7f4te9ulnNzNBtiCMXKUmfWWgL82qo9Hs6oDlYYh0AQmSunyXtKLjs7YilNRFGYYxOP0QkcTcT2u74I%2B8281KJEdFfDWe3JIfcH%2BGPyuWtOBzT1yXW4UtbQgLXD%2FYtQrOsgsGvPqzLORL9pBILXYiXeygrjmmR3GnzurOStM42A1htB%2FS4mYFhjbcgHok2SVk0WKfJyE0KoPW1rgVtHyrQS0wYu4ku%2BUy2dn1YAl0%2BQHxCsfonev500%2BC8eAM7M%2B8jFKJhLmiD9xa64mfaG6EZuYi1MSE2WAofjunw9hvEfw0T%2BALiIW88ptxa6ZfU0BHk7TbjQvmjDD2ryumWe%2FP%2FmhCRrtgyxRGdOcMar9%2Ffbp1bcrbOkWOtNJ4qRCYSMKywidkGOrEBJKgrXExGgsnuPqZISdGWjrochFHhooUsiwTt3X%2BAAlTP10NpFugPory64P6DQe%2FWMCHZEp5kF7CzcNUSx6QZzHK%2Bl%2FDRh6Cq977Mmeyhp8c%2F0Sfleyh%2FqI0IshjM4E8hctQ9bSHeRY1z9Ahe53CnOrPq9cIC57McoXmVfdAD7IdtXZgDwCqMXBFOQhMCUh00FuNV3bROYaCjtw0j%2F%2FuDN2mM4PV2VgufIPeE%2FzSSwws2&X-Amz-Signature=4c06d0cf487a6fd3ae591fd07867cf402cea0aefb25d5732aee2997701162b47
+    postprocess:
+      docker:
+        image: ghcr.io/foundriesio/lava-lmp-sign:main
+        local: true
+        steps:
+        - export IMAGE_IN=qcomflash/qcom-multimedia-proprietary-image-glymur-crd.rootfs.qcomflash.tar.gz
+        - export IMAGE_OUT=overlay-qcom-multimedia-proprietary-image-glymur-crd.rootfs.qcomflash.tar.gz
+        - export ROOTFS=qcom-multimedia-proprietary-image-glymur-crd/rootfs.img
+        - apt-get update -qq && apt-get install -y -qq pigz
+        - mkdir flash
+        - tar -xf "$IMAGE_IN" -C flash
+        - mkdir audioclips.d
+        - tar -xf audioclips/AudioClips.tar.gz -C audioclips.d
+        - printf 'mkdir "/home"\nlcd %s\n' "$PWD/audioclips.d" > debugfs.cmds
+        - ( cd audioclips.d && find . -mindepth 1 -type d -printf "mkdir \"/home/%P\"\n"
+          ) >> debugfs.cmds
+        - ( cd audioclips.d && find . -type f -printf "write \"%P\" \"/home/%P\"\n"
+          ) >> debugfs.cmds
+        - debugfs -w -f debugfs.cmds "flash/$ROOTFS"
+        - tar -Scf - -C flash . | pigz -1 > "$IMAGE_OUT"
+- deploy:
+    rootfs_image: qcom-multimedia-proprietary-image-glymur-crd/rootfs.img
+    qcomflash:
+      url: downloads://overlay-qcom-multimedia-proprietary-image-glymur-crd.rootfs.qcomflash.tar.gz
+      apply-overlay: true
+    timeout:
+      minutes: 40
+    to: qdl
+- boot:
+    firehose_program: xbl_s_devprg_ns.melf
+    rawprogram: rawprogram0.xml
+    patch: patch0.xml
+    path: qcom-multimedia-proprietary-image-glymur-crd/spinor
+    storage: spinor
+    debug: true
+    ramdump: true
+    ramdump_timeout: 1800
+    timeout:
+      minutes: 15
+    method: qdl
+- boot:
+    firehose_program: xbl_s_devprg_ns.melf
+    rawprogram: rawprogram0.xml
+    patch: patch0.xml
+    path: qcom-multimedia-proprietary-image-glymur-crd
+    storage: nvme
+    debug: true
+    ramdump: true
+    ramdump_timeout: 1800
+    timeout:
+      minutes: 15
+    method: qdl
+- boot:
+    auto_login:
+      login_prompt: 'login:'
+      username: root
+      password_prompt: Password
+      password: oelinux123
+    prompts:
+    - root@glymur-crd
+    - root@(.*):[/~]#
+    timeout:
+      minutes: 30
+    method: minimal
+- test:
+    timeout:
+      minutes: 15
+    definitions:
+    - from: url
+      name: AudioPlayback_Config01
+      path: Runner/suites/Multimedia/Audio/AudioPlayback/AudioPlayback.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        AUDIO_CLIPS_BASE_DIR: /home/AudioClips/
+        CLIP_NAMES: playback_config1
+        RES_SUFFIX: Config01
+        LAVA_TESTCASE_ID: AudioPlayback_Config01
+      expected:
+      - AudioPlayback_Config01
+    - from: url
+      name: AudioPlayback_Config02
+      path: Runner/suites/Multimedia/Audio/AudioPlayback/AudioPlayback.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        AUDIO_CLIPS_BASE_DIR: /home/AudioClips/
+        CLIP_NAMES: playback_config2
+        RES_SUFFIX: Config02
+        LAVA_TESTCASE_ID: AudioPlayback_Config02
+      expected:
+      - AudioPlayback_Config02
+    - from: url
+      name: AudioPlayback_Config03
+      path: Runner/suites/Multimedia/Audio/AudioPlayback/AudioPlayback.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        AUDIO_CLIPS_BASE_DIR: /home/AudioClips/
+        CLIP_NAMES: playback_config3
+        RES_SUFFIX: Config03
+        LAVA_TESTCASE_ID: AudioPlayback_Config03
+      expected:
+      - AudioPlayback_Config03
+    - from: url
+      name: AudioPlayback_Config04
+      path: Runner/suites/Multimedia/Audio/AudioPlayback/AudioPlayback.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        AUDIO_CLIPS_BASE_DIR: /home/AudioClips/
+        CLIP_NAMES: playback_config4
+        RES_SUFFIX: Config04
+        LAVA_TESTCASE_ID: AudioPlayback_Config04
+      expected:
+      - AudioPlayback_Config04
+    - from: url
+      name: AudioPlayback_Config05
+      path: Runner/suites/Multimedia/Audio/AudioPlayback/AudioPlayback.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        AUDIO_CLIPS_BASE_DIR: /home/AudioClips/
+        CLIP_NAMES: playback_config5
+        RES_SUFFIX: Config05
+        LAVA_TESTCASE_ID: AudioPlayback_Config05
+      expected:
+      - AudioPlayback_Config05
+    - from: url
+      name: AudioPlayback_Config06
+      path: Runner/suites/Multimedia/Audio/AudioPlayback/AudioPlayback.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        AUDIO_CLIPS_BASE_DIR: /home/AudioClips/
+        CLIP_NAMES: playback_config6
+        RES_SUFFIX: Config06
+        LAVA_TESTCASE_ID: AudioPlayback_Config06
+      expected:
+      - AudioPlayback_Config06
+    - from: url
+      name: AudioPlayback_Config07
+      path: Runner/suites/Multimedia/Audio/AudioPlayback/AudioPlayback.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        AUDIO_CLIPS_BASE_DIR: /home/AudioClips/
+        CLIP_NAMES: playback_config7
+        RES_SUFFIX: Config07
+        LAVA_TESTCASE_ID: AudioPlayback_Config07
+      expected:
+      - AudioPlayback_Config07
+    - from: url
+      name: AudioPlayback_Config08
+      path: Runner/suites/Multimedia/Audio/AudioPlayback/AudioPlayback.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        AUDIO_CLIPS_BASE_DIR: /home/AudioClips/
+        CLIP_NAMES: playback_config8
+        RES_SUFFIX: Config08
+        LAVA_TESTCASE_ID: AudioPlayback_Config08
+      expected:
+      - AudioPlayback_Config08
+    - from: url
+      name: AudioPlayback_Config09
+      path: Runner/suites/Multimedia/Audio/AudioPlayback/AudioPlayback.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        AUDIO_CLIPS_BASE_DIR: /home/AudioClips/
+        CLIP_NAMES: playback_config9
+        RES_SUFFIX: Config09
+        LAVA_TESTCASE_ID: AudioPlayback_Config09
+      expected:
+      - AudioPlayback_Config09
+    - from: url
+      name: AudioPlayback_Config10
+      path: Runner/suites/Multimedia/Audio/AudioPlayback/AudioPlayback.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        AUDIO_CLIPS_BASE_DIR: /home/AudioClips/
+        CLIP_NAMES: playback_config10
+        RES_SUFFIX: Config10
+        LAVA_TESTCASE_ID: AudioPlayback_Config10
+      expected:
+      - AudioPlayback_Config10
+    - from: url
+      name: AudioRecord_Config01
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config1
+        RES_SUFFIX: Config01
+        LAVA_TESTCASE_ID: AudioRecord_Config01
+      expected:
+      - AudioRecord_Config01
+    - from: url
+      name: AudioRecord_Config02
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config2
+        RES_SUFFIX: Config02
+        LAVA_TESTCASE_ID: AudioRecord_Config02
+      expected:
+      - AudioRecord_Config02
+    - from: url
+      name: AudioRecord_Config03
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config3
+        RES_SUFFIX: Config03
+        LAVA_TESTCASE_ID: AudioRecord_Config03
+      expected:
+      - AudioRecord_Config03
+    - from: url
+      name: AudioRecord_Config04
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config4
+        RES_SUFFIX: Config04
+        LAVA_TESTCASE_ID: AudioRecord_Config04
+      expected:
+      - AudioRecord_Config04
+    - from: url
+      name: AudioRecord_Config05
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config5
+        RES_SUFFIX: Config05
+        LAVA_TESTCASE_ID: AudioRecord_Config05
+      expected:
+      - AudioRecord_Config05
+    - from: url
+      name: AudioRecord_Config06
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config6
+        RES_SUFFIX: Config06
+        LAVA_TESTCASE_ID: AudioRecord_Config06
+      expected:
+      - AudioRecord_Config06
+    - from: url
+      name: AudioRecord_Config07
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config7
+        RES_SUFFIX: Config07
+        LAVA_TESTCASE_ID: AudioRecord_Config07
+      expected:
+      - AudioRecord_Config07
+    - from: url
+      name: AudioRecord_Config08
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config8
+        RES_SUFFIX: Config08
+        LAVA_TESTCASE_ID: AudioRecord_Config08
+      expected:
+      - AudioRecord_Config08
+    - from: url
+      name: AudioRecord_Config09
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config9
+        RES_SUFFIX: Config09
+        LAVA_TESTCASE_ID: AudioRecord_Config09
+      expected:
+      - AudioRecord_Config09
+    - from: url
+      name: AudioRecord_Config10
+      path: Runner/suites/Multimedia/Audio/AudioRecord/AudioRecord.yaml
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/724f9b85210ef9994cdfc6750d492f089e1a37c5.tar.gz
+      strip-components: 1
+      params:
+        CONFIG_NAMES: record_config10
+        RES_SUFFIX: Config10
+        LAVA_TESTCASE_ID: AudioRecord_Config10
+      expected:
+      - AudioRecord_Config10
