@@ -1,8 +1,8 @@
 [
 	{
-		"board": "",
+		"board": "CQ2390M",
 		"testPlan": {
-			"contentFile": ""
+			"contentFile": ".github/JobYamls/lab5405-Shikra/job.yaml"
 		}
 	}
 ]
