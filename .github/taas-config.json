@@ -1,8 +1,8 @@
 [
 	{
-		"board": "",
+		"board": "SC8480XP",
 		"testPlan": {
-			"contentFile": ""
+			"contentFile": ".github/JobYamls/lab8316-Glymur/device.yaml"
 		}
 	}
 ]
