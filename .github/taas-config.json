@@ -2,7 +2,7 @@
 	{
 		"board": "QCS9075M",
 		"testPlan": {
-			"contentFile": "./JobYamls/lab5825-Lemans-qcs9100/job.yaml"
+			"contentFile": ".github/JobYamls/lab5825-Lemans-qcs9100/job.yaml"
 		}
 	}
 ]
