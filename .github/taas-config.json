@@ -1,8 +1,8 @@
 [
 	{
-		"board": "QCS9075M",
+		"board": "SC8480XP",
 		"testPlan": {
-			"contentFile": ".github/JobYamls/lab5825-Lemans-qcs9100/job.yaml"
+			"contentFile": ".github/JobYamls/lab8316-Glymur/device.yaml"
 		}
 	}
 ]
