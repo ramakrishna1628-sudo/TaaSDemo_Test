@@ -1,0 +1,160 @@
+timeouts:
+  job:
+    minutes: 230
+  connection:
+    minutes: 2
+  actions:
+    finalize:
+      seconds: 60
+  queue:
+    minutes: 120
+context:
+  test_character_delay: 10
+  lava_test_results_dir: /var/lib/lava-testkit/lava-%s
+device_type: monaco-evk
+job_name: testkit-2bf45cf6ed00158725d3577d7564d11d
+priority: 50
+visibility: public
+metadata:
+  path: projects/meta-qcom/
+  build-url: https://qli-prod-artifacts.qualcomm.com/qcom-prd-gh-artifacts/qualcomm-linux/meta-qcom/52197063655-1/
+  pr-url: https://github.com/qualcomm-linux/qcom-linux-testkit/pull/985
+  pr-number: '985'
+  gh-workflow-url: ''
+  gh-workflow-run-id: ''
+  gh-workflow-run-attempt: ''
+  testkit-request-key: testkit-2bf45cf6ed00158725d3577d7564d11d
+  testkit-workflow-run: '52296651013'
+  testkit-workflow-attempt: '1'
+  testkit-sha: 4adc4632b54cf6f3ff3cad35e784d8c3f8bd0e74
+  testkit-tested-sha: 68317b6fc082df75c5f385f70e0c494fe729e445
+  testkit-tested-repository: qualcomm-linux/qcom-linux-testkit
+  testkit-base-sha: 8f463fa86834b3f71b65e0999110125a38b23899
+  testkit-source-mode: base-plus-pr
+  testkit-controller-sha: 8f463fa86834b3f71b65e0999110125a38b23899
+actions:
+- deploy:
+    rootfs_image: qcom-multimedia-image-iq-8275-evk/rootfs.img
+    qcomflash:
+      headers:
+        QLIAuthorization: Q_QLI_S3_TOKEN
+      url: https://qli-prod-artifacts.qualcomm.com/qcom-prd-gh-artifacts/qualcomm-linux/meta-qcom/52197063655-1/qcom-distro/iq-8275-evk/qcom-multimedia-image-iq-8275-evk.rootfs.qcomflash.tar.gz
+      apply-overlay: true
+    timeout:
+      minutes: 40
+    to: qdl
+- boot:
+    firehose_program: prog_firehose_ddr.elf
+    rawprogram: rawprogram0.xml
+    patch: patch0.xml
+    path: qcom-multimedia-image-iq-8275-evk/sail_nor
+    storage: spinor
+    debug: true
+    ramdump: true
+    ramdump_timeout: 1800
+    timeout:
+      minutes: 15
+    method: qdl
+- boot:
+    firehose_program: prog_firehose_ddr.elf
+    rawprogram: rawprogram0.xml rawprogram1.xml rawprogram2.xml rawprogram3.xml rawprogram4.xml
+      rawprogram5.xml
+    patch: patch0.xml patch1.xml patch2.xml patch3.xml patch4.xml patch5.xml
+    path: qcom-multimedia-image-iq-8275-evk
+    storage: ufs
+    debug: true
+    ramdump: true
+    ramdump_timeout: 1800
+    timeout:
+      minutes: 15
+    method: qdl
+- boot:
+    auto_login:
+      login_prompt: 'login:'
+      username: root
+      password_prompt: Password
+      password: oelinux123
+      login_commands:
+      - "sh -ec 'if [ -e /run/ostree-booted ]; then\n    source=/sysroot/var/lib/lava-testkit\n\
+        \    destination=/var/lib/lava-testkit\n    if [ ! -d \"$source\" ]; then\n\
+        \        printf \"[testkit] ERROR: missing injected directory %s\\n\" \"$source\"\
+        \ >&2\n        exit 1\n    fi\n    mkdir -p \"$destination\"\n    if [ ! \"\
+        $source\" -ef \"$destination\" ]; then\n        mount --bind \"$source\" \"\
+        $destination\"\n    fi\n    printf \"[testkit] OSTree payload available at\
+        \ %s\\n\" \"$destination\"\nfi' || exit 1"
+    prompts:
+    - root@monaco-evk
+    - root@(.*):[/~]#
+    timeout:
+      minutes: 30
+    method: minimal
+- test:
+    timeout:
+      minutes: 20
+    definitions:
+    - path: Runner/suites/System/SSH_Server_Loopback_Auth_Negative_Validation/SSH_Server_Loopback_Auth_Negative_Validation.yaml
+      params: {}
+      name: pr-SSH_Server_Loopback_Auth_Negative_Validation-4cc22e33
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/68317b6fc082df75c5f385f70e0c494fe729e445.tar.gz
+      from: url
+      strip-components: 1
+- test:
+    timeout:
+      minutes: 20
+    definitions:
+    - path: Runner/suites/System/SSH_Server_Loopback_Concurrency/SSH_Server_Loopback_Concurrency.yaml
+      params: {}
+      name: pr-SSH_Server_Loopback_Concurrency-0c931f40
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/68317b6fc082df75c5f385f70e0c494fe729e445.tar.gz
+      from: url
+      strip-components: 1
+- test:
+    timeout:
+      minutes: 20
+    definitions:
+    - path: Runner/suites/System/SSH_Server_Loopback_KPI/SSH_Server_Loopback_KPI.yaml
+      params: {}
+      name: pr-SSH_Server_Loopback_KPI-622a2ad4
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/68317b6fc082df75c5f385f70e0c494fe729e445.tar.gz
+      from: url
+      strip-components: 1
+- test:
+    timeout:
+      minutes: 20
+    definitions:
+    - path: Runner/suites/System/SSH_Server_Loopback_Smoke/SSH_Server_Loopback_Smoke.yaml
+      params: {}
+      name: pr-SSH_Server_Loopback_Smoke-ba03579b
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/68317b6fc082df75c5f385f70e0c494fe729e445.tar.gz
+      from: url
+      strip-components: 1
+- test:
+    timeout:
+      minutes: 20
+    definitions:
+    - path: Runner/suites/System/SSH_Server_Loopback_Stability/SSH_Server_Loopback_Stability.yaml
+      params: {}
+      name: pr-SSH_Server_Loopback_Stability-80b7f183
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/68317b6fc082df75c5f385f70e0c494fe729e445.tar.gz
+      from: url
+      strip-components: 1
+- test:
+    timeout:
+      minutes: 20
+    definitions:
+    - path: Runner/suites/System/SSH_Server_Loopback_Transfer_Validation/SSH_Server_Loopback_Transfer_Validation.yaml
+      params: {}
+      name: pr-SSH_Server_Loopback_Transfer_Validation-3df51d13
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/68317b6fc082df75c5f385f70e0c494fe729e445.tar.gz
+      from: url
+      strip-components: 1
+- test:
+    timeout:
+      minutes: 20
+    definitions:
+    - path: Runner/suites/System/SSH_Server_Loopback_Validation/SSH_Server_Loopback_Validation.yaml
+      params: {}
+      name: pr-SSH_Server_Loopback_Validation-90f643c2
+      repository: https://github.com/qualcomm-linux/qcom-linux-testkit/archive/68317b6fc082df75c5f385f70e0c494fe729e445.tar.gz
+      from: url
+      strip-components: 1

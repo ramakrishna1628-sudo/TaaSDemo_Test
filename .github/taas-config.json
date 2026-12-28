@@ -1,8 +1,8 @@
 [
 	{
-		"board": "",
+		"board": "QCS8275",
 		"testPlan": {
-			"contentFile": ""
+			"contentFile": ".github/JobYamls/lab16215-Monaco-rb4/job_rb4.yaml"
 		}
 	}
 ]
