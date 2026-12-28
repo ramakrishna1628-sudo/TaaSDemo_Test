@@ -1,0 +1,106 @@
+timeouts:
+  job:
+    minutes: 80
+  connection:
+    minutes: 2
+  actions:
+    finalize:
+      seconds: 60
+  queue:
+    minutes: 90
+context:
+  test_character_delay: 10
+device_type: glymur-crd
+job_name: meta-qcom-qcom-distro-52339322389-1-pre-merge-bt
+priority: 50
+visibility: public
+tags:
+- has-bt
+metadata:
+  path: projects/meta-qcom/
+  build-url: 
+    https://qli-prod-artifacts.qualcomm.com/qcom-prd-gh-artifacts/qualcomm-linux/meta-qcom/52339322389-1/
+  pr-url: ''
+  pr-number: ''
+  gh-workflow-url: 
+    https://github.com/qualcomm-linux/meta-qcom/actions/runs/52339322389
+  gh-workflow-run-id: '52339322389'
+  gh-workflow-run-attempt: '1'
+actions:
+- deploy:
+    rootfs_image: qcom-multimedia-image-glymur-crd/rootfs.img
+    qcomflash:
+      headers:
+        QLIAuthorization: Q_QLI_S3_TOKEN
+      url: 
+        https://qli-prod-artifacts.qualcomm.com/qcom-prd-gh-artifacts/qualcomm-linux/meta-qcom/52339322389-1//qcom-distro_linux-qcom-next/glymur-crd/qcom-multimedia-image-glymur-crd.rootfs.qcomflash.tar.gz
+      apply-overlay: true
+    timeout:
+      minutes: 40
+    to: qdl
+- boot:
+    firehose_program: xbl_s_devprg_ns.melf
+    rawprogram: rawprogram0.xml
+    patch: patch0.xml
+    path: qcom-multimedia-image-glymur-crd/spinor
+    storage: spinor
+    debug: true
+    ramdump: true
+    ramdump_timeout: 1800
+    timeout:
+      minutes: 15
+    method: qdl
+- boot:
+    firehose_program: xbl_s_devprg_ns.melf
+    rawprogram: rawprogram0.xml
+    patch: patch0.xml
+    path: qcom-multimedia-image-glymur-crd
+    storage: nvme
+    debug: true
+    ramdump: true
+    ramdump_timeout: 1800
+    timeout:
+      minutes: 15
+    method: qdl
+- boot:
+    auto_login:
+      login_prompt: 'login:'
+      username: root
+      password_prompt: Password
+      password: oelinux123
+    prompts:
+    - root@glymur-crd
+    - root@(.*):[/~]#
+    timeout:
+      minutes: 30
+    method: minimal
+- test:
+    timeout:
+      minutes: 10
+    definitions:
+    # testkit-2026.11.13 resolved to 2f2f1fa7d3995e5789709f102eeb026d0d244cb4
+    - from: url
+      name: BT_ON_OFF
+      path: Runner/suites/Connectivity/Bluetooth/BT_ON_OFF/BT_ON_OFF.yaml
+      repository: 
+        https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      expected:
+      - BT_ON_OFF
+    - from: url
+      name: BT_FW_KMD_Service
+      path: 
+        Runner/suites/Connectivity/Bluetooth/BT_FW_KMD_Service/BT_FW_KMD_Service.yaml
+      repository: 
+        https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      expected:
+      - BT_FW_KMD_Service
+    - from: url
+      name: BT_SCAN
+      path: Runner/suites/Connectivity/Bluetooth/BT_SCAN/BT_SCAN.yaml
+      repository: 
+        https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      expected:
+      - BT_SCAN
