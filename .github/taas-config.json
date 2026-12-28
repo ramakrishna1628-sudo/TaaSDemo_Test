@@ -1,8 +1,8 @@
 [
 	{
-		"board": "",
+		"board": "QCS9075M",
 		"testPlan": {
-			"contentFile": ""
+			"contentFile": ".github/JobYamls/lab5825-Lemans-qcs9100/job.yaml"
 		}
 	}
 ]
