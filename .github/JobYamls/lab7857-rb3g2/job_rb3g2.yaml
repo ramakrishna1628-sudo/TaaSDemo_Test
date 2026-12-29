@@ -1,0 +1,114 @@
+timeouts:
+  job:
+    minutes: 85
+  connection:
+    minutes: 2
+  actions:
+    finalize:
+      seconds: 60
+  queue:
+    minutes: 90
+context:
+  test_character_delay: 10
+device_type: qcs6490-rb3gen2
+job_name: meta-qcom-qcom-distro-52433746253-1-pre-merge-display-gfx
+priority: 50
+visibility: public
+tags:
+- display
+metadata:
+  path: projects/meta-qcom/
+  build-url: 
+    https://qli-prod-artifacts.qualcomm.com/qcom-prd-gh-artifacts/qualcomm-linux/meta-qcom/52433746253-1/
+  pr-url: ''
+  pr-number: ''
+  gh-workflow-url: 
+    https://github.com/qualcomm-linux/meta-qcom/actions/runs/52433746253
+  gh-workflow-run-id: '52433746253'
+  gh-workflow-run-attempt: '1'
+actions:
+- deploy:
+    rootfs_image: qcom-multimedia-image-rb3gen2-core-kit/rootfs.img
+    qcomflash:
+      headers:
+        QLIAuthorization: Q_QLI_S3_TOKEN
+      url: 
+        https://qli-prod-artifacts.qualcomm.com/qcom-prd-gh-artifacts/qualcomm-linux/meta-qcom/52433746253-1//qcom-distro/rb3gen2-core-kit/qcom-multimedia-image-rb3gen2-core-kit.rootfs.qcomflash.tar.gz
+      apply-overlay: true
+    timeout:
+      minutes: 40
+    to: qdl
+- boot:
+    firehose_program: prog_firehose_ddr.elf
+    rawprogram: rawprogram0.xml rawprogram1.xml rawprogram2.xml rawprogram3.xml 
+      rawprogram4.xml rawprogram5.xml
+    patch: patch0.xml patch1.xml patch2.xml patch3.xml patch4.xml patch5.xml
+    path: qcom-multimedia-image-rb3gen2-core-kit
+    storage: ufs
+    debug: true
+    ramdump: true
+    ramdump_timeout: 1800
+    timeout:
+      minutes: 15
+    method: qdl
+- boot:
+    auto_login:
+      login_prompt: 'login:'
+      username: root
+      password_prompt: Password
+      password: oelinux123
+    prompts:
+    - root@rb3gen2
+    - root@(.*):[/~]#
+    timeout:
+      minutes: 15
+    method: minimal
+- test:
+    timeout:
+      minutes: 30
+    definitions:
+    # testkit-2026.11.13 resolved to 2f2f1fa7d3995e5789709f102eeb026d0d244cb4
+    - from: url
+      name: Weston_Runtime_Preflight
+      path: 
+        Runner/suites/Multimedia/Display/Weston_Runtime_Preflight/Weston_Runtime_Preflight.yaml
+      repository: 
+        https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      expected:
+      - Weston_Runtime_Preflight
+    - from: url
+      name: weston-simple-shm
+      path: 
+        Runner/suites/Multimedia/Graphics/weston-simple-shm/weston-simple-shm.yaml
+      repository: 
+        https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      expected:
+      - weston-simple-shm
+    - from: url
+      name: weston-simple-egl
+      path: 
+        Runner/suites/Multimedia/Graphics/weston-simple-egl/weston-simple-egl.yaml
+      repository: 
+        https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      expected:
+      - weston-simple-egl
+    - from: url
+      name: KMSCube
+      path: Runner/suites/Multimedia/Graphics/KMSCube/KMSCube.yaml
+      repository: 
+        https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      expected:
+      - KMSCube
+    - from: url
+      name: core_auth
+      path: 
+        Runner/suites/Multimedia/Display/igt-gpu-tools/core_auth/core_auth.yaml
+      repository: 
+        https://github.com/qualcomm-linux/qcom-linux-testkit/archive/2f2f1fa7d3995e5789709f102eeb026d0d244cb4.tar.gz
+      strip-components: 1
+      expected:
+      - core_auth
