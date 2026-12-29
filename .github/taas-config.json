@@ -1,8 +1,8 @@
 [
 	{
-		"board": "",
+		"board": "QCS6490",
 		"testPlan": {
-			"contentFile": ""
+			"contentFile": ".github/JobYamls/lab7857-rb3g2/job_rb3g2.yaml"
 		}
 	}
 ]
